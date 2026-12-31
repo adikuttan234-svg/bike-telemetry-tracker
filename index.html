@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Bike Telemetry &amp; Mileage Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=6" />
+</head>
+<body>
+  <div class="cockpit-layout">
+    <!-- =====================================================================
+         LEFT COMMAND RAIL
+         ===================================================================== -->
+    <aside class="command-rail">
+      <div>
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 14l4-4" />
+              <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">Bike Telemetry</h1>
+            <div class="db-pill" id="db-status-pill"><span class="db-dot"></span> SQLite connected</div>
+          </div>
+        </div>
+
+        <nav class="rail-nav mt-12" aria-label="Main navigation">
+          <button class="nav-tab active" data-page="home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l3.5-3.5"/></svg>
+            Cockpit Home
+          </button>
+          <button class="nav-tab" data-page="petrol">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M13 10h2a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V9l-3-3"/><path d="M6 10h4"/></svg>
+            Petrol
+          </button>
+          <button class="nav-tab" data-page="kilometres">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+            Kilometres
+          </button>
+          <button class="nav-tab" data-page="service">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            Service &amp; Repairs
+          </button>
+          <button class="nav-tab" data-page="total">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            Total Spend
+          </button>
+          <button class="nav-tab" data-page="gears">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Gears &amp; Speed
+          </button>
+        </nav>
+      </div>
+
+      <div class="rail-footer">
+        <button class="btn btn-primary" id="btn-open-add-petrol">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          Add petrol
+        </button>
+        <div class="rail-secondary-row">
+          <button class="btn btn-sm flex-1" id="btn-replay-ignition" title="Replay gauge sweep">Sweep</button>
+          <button class="btn btn-sm btn-icon" id="btn-sound-toggle" title="Toggle engine sound" aria-label="Toggle engine sound">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- =====================================================================
+         MAIN TELEMETRY DECK
+         ===================================================================== -->
+    <main class="main-deck">
+      <div class="deck-header">
+        <div class="telltale-row">
+          <div class="telltale" id="led-eco"><span class="telltale-dot"></span> ECO</div>
+          <div class="telltale" id="led-reserve"><span class="telltale-dot"></span> RESERVE</div>
+          <div class="telltale" id="led-service"><span class="telltale-dot"></span> SERVICE</div>
+        </div>
+        <div class="badge badge-cyan" id="cluster-date-badge">Today: 31 Dec 2026</div>
+      </div>
+
+      <!-- PAGE 1: HOME -->
+      <section class="page active" id="page-home">
+        <div class="cluster-panel">
+          <div class="cluster-grid">
+            <div class="gauge-wrap">
+              <svg class="gauge-svg" viewBox="0 0 320 185" aria-label="Mileage gauge">
+                <defs>
+                  <linearGradient id="gaugeArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ef4444" />
+                    <stop offset="45%" stop-color="#f59e0b" />
+                    <stop offset="75%" stop-color="#38bdf8" />
+                    <stop offset="100%" stop-color="#10b981" />
+                  </linearGradient>
+                </defs>
+                <!-- Precision inner bezel ring -->
+                <circle cx="160" cy="168" r="100" fill="none" stroke="rgba(255, 255, 255, 0.05)" stroke-width="1" />
+                <path d="M 32 168 A 128 128 0 0 1 288 168" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="12" stroke-linecap="round" />
+                <path id="gauge-active-arc" d="M 32 168 A 128 128 0 0 1 288 168" fill="none" stroke="url(#gaugeArcGrad)" stroke-width="12" stroke-linecap="round" stroke-dasharray="402.12" stroke-dashoffset="402.12" />
+                <g id="gauge-ticks"></g>
+                <g id="gauge-needle" transform="rotate(-90 160 168)">
+                  <line x1="160" y1="180" x2="160" y2="52" stroke="#ff4d2d" stroke-width="2.5" stroke-linecap="round" />
+                  <circle cx="160" cy="168" r="8" fill="#13151c" stroke="#e2e8f0" stroke-width="2" />
+                  <circle cx="160" cy="168" r="3" fill="#ff4d2d" />
+                </g>
+              </svg>
+              <div class="gauge-readout">
+                <div class="gauge-value" id="gauge-mileage-val">0.0</div>
+                <div class="gauge-unit" id="gauge-mileage-unit">km/L · estimate</div>
+              </div>
+            </div>
+
+            <div class="cluster-center">
+              <div class="odo-housing">
+                <div class="odo-label">Digital odometer</div>
+                <div class="odo-digits" id="cluster-odo-digits">000000</div>
+                <div class="odo-sub" id="cluster-odo-sub">0 km · 0.0 km/day</div>
+              </div>
+
+              <div class="cluster-mini-stats">
+                <div class="mini-stat">
+                  <div class="mini-stat-label">Days owned</div>
+                  <div class="mini-stat-val" id="cluster-days-owned">0 d</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="mini-stat-label">Petrol / km</div>
+                  <div class="mini-stat-val" id="cluster-cost-km">₹0.00</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="mini-stat-label">Running cost</div>
+                  <div class="mini-stat-val" id="cluster-total-cost">₹0</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fuel-panel">
+              <div class="fuel-header">
+                <span>Fuel tank (11.2 L)</span>
+                <span class="mono" id="fuel-est-litres">~0.0 L</span>
+              </div>
+              <div class="fuel-segments" id="fuel-segments">
+                <div class="fuel-seg"></div>
+                <div class="fuel-seg"></div>
+                <div class="fuel-seg"></div>
+                <div class="fuel-seg"></div>
+                <div class="fuel-seg"></div>
+                <div class="fuel-seg"></div>
+                <div class="fuel-seg"></div>
+                <div class="fuel-seg"></div>
+              </div>
+              <div class="fuel-scale">
+                <span class="e-mark">E (Res)</span>
+                <span>1/2</span>
+                <span class="f-mark">F</span>
+              </div>
+              <div class="card-sub mt-0" id="fuel-next-refill-note">Next refill: —</div>
+              <div class="fuel-actions">
+                <button class="btn btn-primary btn-sm" id="btn-cluster-add-petrol">Add petrol</button>
+                <button class="btn btn-sm" id="btn-cluster-update-km">Update km</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="card clickable" data-goto="petrol">
+            <div class="card-label">Total petrol cost <span class="badge">Petrol</span></div>
+            <div class="card-value cyan" id="home-petrol-cost">₹1,250</div>
+            <div class="card-sub" id="home-litres-bought">11.01 L bought</div>
+            <div class="sparkline-slot" id="spark-petrol"></div>
+          </div>
+
+          <div class="card clickable" data-goto="kilometres">
+            <div class="card-label">Next refill <span class="badge badge-amber">approx</span></div>
+            <div class="card-value" id="home-next-refill">~660 km</div>
+            <div class="card-sub" id="home-next-refill-rem">~110 km remaining</div>
+            <div class="sparkline-slot" id="spark-km"></div>
+          </div>
+
+          <div class="card clickable" data-goto="service">
+            <div class="card-label">Next service <span class="badge badge-cyan" id="home-service-badge">Scheduled</span></div>
+            <div class="card-value" id="home-next-service-title">2nd Service (Free)</div>
+            <div class="card-sub" id="home-next-service-detail">5,500–6,000 km or 19 May – 3 Jun 2027</div>
+            <div class="progress-track mt-12">
+              <div class="progress-fill" id="home-service-progress"></div>
+            </div>
+          </div>
+
+          <div class="card clickable" data-goto="total">
+            <div class="card-label">Complete bike spend <span class="badge">Total Spend</span></div>
+            <div class="card-value green" id="home-grand-total">₹1,250</div>
+            <div class="card-sub" id="home-grand-total-sub">Petrol + service + repairs + bike price</div>
+            <div class="spend-stack-bar mt-12 mb-0" id="home-spend-bar">
+              <div class="spend-seg-purchase" id="home-seg-purchase"></div>
+              <div class="spend-seg-petrol" id="home-seg-petrol"></div>
+              <div class="spend-seg-service" id="home-seg-service"></div>
+              <div class="spend-seg-repair" id="home-seg-repair"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: PETROL -->
+      <section class="page" id="page-petrol">
+        <div class="grid-4">
+          <div class="card">
+            <div class="card-label">Total spent</div>
+            <div class="card-value cyan" id="petrol-total-spent">₹1,250</div>
+            <div class="card-sub" id="petrol-fill-count">4 fills recorded</div>
+          </div>
+          <div class="card">
+            <div class="card-label">This month's spend</div>
+            <div class="card-value" id="petrol-month-spent">₹1,250</div>
+            <div class="card-sub" id="petrol-budget-status">Budget: ₹1,500</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Litres bought</div>
+            <div class="card-value" id="petrol-total-litres">11.01 L</div>
+            <div class="card-sub" id="petrol-avg-price">Default: ₹113.53/L</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Average fill</div>
+            <div class="card-value" id="petrol-avg-fill">₹312.50</div>
+            <div class="card-sub" id="petrol-forecast-sub">Next month forecast: —</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-title">
+              <span>Monthly spend chart</span>
+              <button class="btn btn-primary btn-sm" id="btn-petrol-page-add">Add petrol</button>
+            </div>
+            <div class="chart-box" id="chart-monthly-spend"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-title">
+              <span>Budget and next month forecast</span>
+              <span class="badge badge-cyan" id="budget-pct-badge">0%</span>
+            </div>
+            <div class="form-grid mb-12">
+              <div class="field">
+                <label for="input-monthly-budget">Monthly petrol budget (₹)</label>
+                <input type="number" id="input-monthly-budget" min="100" step="50" />
+              </div>
+              <div class="field">
+                <label for="input-default-price">Default E20 price (₹/L)</label>
+                <input type="number" id="input-default-price" min="1" step="0.01" />
+              </div>
+            </div>
+            <div class="card-sub mt-0">This month's budget usage</div>
+            <div class="progress-track">
+              <div class="progress-fill" id="budget-progress-bar"></div>
+            </div>
+            <div class="card-sub mt-12" id="petrol-forecast-detail"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">
+            <span>Full fill history</span>
+            <span class="card-sub mt-0">Edit initial fills to add exact dates and km when known</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Amount (₹)</th>
+                  <th>Price (₹/L)</th>
+                  <th>Litres</th>
+                  <th>Odometer (km)</th>
+                  <th>Full tank</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="petrol-history-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: KILOMETRES -->
+      <section class="page" id="page-kilometres">
+        <div class="grid-4">
+          <div class="card">
+            <div class="card-label">Current odometer</div>
+            <div class="card-value cyan" id="km-odo">550 km</div>
+            <div class="card-sub"><button class="btn btn-sm mt-4" id="btn-km-page-update">Update km only</button></div>
+          </div>
+          <div class="card">
+            <div class="card-label">Km since purchase</div>
+            <div class="card-value" id="km-since-purchase">550 km</div>
+            <div class="card-sub" id="km-avg-day">Avg 21.2 km / day</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Next refill estimate <span class="badge badge-amber">approx</span></div>
+            <div class="card-value" id="km-next-refill">~660 km</div>
+            <div class="card-sub" id="km-next-refill-sub">Based on latest fill</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Coming week / month cost</div>
+            <div class="card-value cyan" id="km-week-cost">₹336 / wk</div>
+            <div class="card-sub" id="km-month-cost">~₹1,440 / month (approx)</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-title"><span>Odometer history</span></div>
+            <div class="chart-box" id="chart-km-history"></div>
+          </div>
+          <div class="card">
+            <div class="section-title"><span>Mileage trend</span></div>
+            <div class="chart-box" id="chart-mileage-trend"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-title"><span>Trip cost calculator</span></div>
+            <div class="field mb-12">
+              <label for="calc-trip-km">Trip distance (km)</label>
+              <input type="number" id="calc-trip-km" min="1" step="1" />
+            </div>
+            <div class="grid-2 mb-0">
+              <div class="mini-stat">
+                <div class="mini-stat-label">Estimated petrol</div>
+                <div class="mini-stat-val" id="calc-trip-litres">0.00 L</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label">Estimated cost</div>
+                <div class="mini-stat-val text-accent" id="calc-trip-cost">₹0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-title">
+              <span>Internship commute calculator</span>
+              <span class="badge badge-cyan">Mon–Fri</span>
+            </div>
+            <div class="field mb-12">
+              <label for="calc-commute-oneway">One-way distance (km)</label>
+              <input type="number" id="calc-commute-oneway" min="0.5" step="0.5" />
+            </div>
+            <div class="grid-3 mb-0">
+              <div class="mini-stat">
+                <div class="mini-stat-label">Weekly (5 days)</div>
+                <div class="mini-stat-val" id="calc-commute-week">0 km · ₹0</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label">Monthly (~22 days)</div>
+                <div class="mini-stat-val text-accent" id="calc-commute-month">0 km · ₹0</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label">Monthly litres</div>
+                <div class="mini-stat-val" id="calc-commute-litres">0.0 L</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4: SERVICE & REPAIRS -->
+      <section class="page" id="page-service">
+        <div class="card mb-20">
+          <div class="section-title">
+            <span>Service schedule and history</span>
+            <span class="badge badge-cyan" id="service-total-cost-badge">Service spend: ₹0</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Service</th>
+                  <th>Due window (km / days)</th>
+                  <th>Status</th>
+                  <th>Completed</th>
+                  <th>Cost (₹)</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="service-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card mb-20">
+          <div class="section-title">
+            <span>Repairs, damages and crash costs</span>
+            <div class="flex-row">
+              <span class="badge badge-red" id="repair-total-cost-badge">Damage / repair spend: ₹0</span>
+              <button class="btn btn-primary btn-sm" id="btn-add-repair">Log repair / damage</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description / damage</th>
+                  <th>Odometer (km)</th>
+                  <th>Cost (₹)</th>
+                  <th>Notes</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="repairs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title"><span>Backup and backend storage</span></div>
+          <p class="card-sub mt-0 mb-12">
+            All data is stored in the local Python + SQLite backend (<code>bike_tracker.db</code>), not browser storage. Export a JSON backup anytime.
+          </p>
+          <div class="flex-row">
+            <button class="btn btn-primary" id="btn-export-backup">Export backup (.json)</button>
+            <label class="btn">
+              Import backup
+              <input type="file" id="input-import-backup" accept=".json,application/json" hidden />
+            </label>
+            <button class="btn btn-danger" id="btn-reset-data">Reset initial data</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 5: TOTAL SPEND -->
+      <section class="page" id="page-total">
+        <div class="grid-4">
+          <div class="card">
+            <div class="card-label">Grand total spent</div>
+            <div class="card-value green" id="total-grand-amount">₹1,250</div>
+            <div class="card-sub">Bike price + petrol + service + repairs</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Running cost only</div>
+            <div class="card-value cyan" id="total-running-amount">₹1,250</div>
+            <div class="card-sub" id="total-running-per-km">₹2.27 / km (excluding bike price)</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Petrol + service</div>
+            <div class="card-value" id="total-petrol-service">₹1,250</div>
+            <div class="card-sub" id="total-petrol-service-sub">Petrol: ₹1,250 · Service: ₹0</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Repairs and damages</div>
+            <div class="card-value red" id="total-repairs-amount">₹0</div>
+            <div class="card-sub" id="total-repairs-count">0 incidents logged</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-title"><span>Bike purchase price</span></div>
+            <div class="field mb-12">
+              <label for="input-bike-price">Total bike purchase amount (₹)</label>
+              <input type="number" id="input-bike-price" min="0" step="100" placeholder="Enter total bike price (e.g. 115000)" />
+            </div>
+            <p class="card-sub mt-0 mb-0">
+              Leave at <code>0</code> if you do not know the exact amount yet. As soon as you enter it, your grand total updates automatically.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="section-title"><span>Spend breakdown</span></div>
+            <div class="spend-stack-bar" id="spend-stack-bar">
+              <div class="spend-seg-purchase" id="seg-purchase"></div>
+              <div class="spend-seg-petrol" id="seg-petrol"></div>
+              <div class="spend-seg-service" id="seg-service"></div>
+              <div class="spend-seg-repair" id="seg-repair"></div>
+            </div>
+            <div class="legend-row" id="spend-legend"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 6: GEARS & SPEED SIMULATOR -->
+      <section class="page" id="page-gears">
+        <div class="gear-sim-grid">
+          <div class="card gear-sim-card">
+            <div class="gear-sim-top">
+              <span class="badge badge-cyan">5-Speed simulator</span>
+              <span class="redline-alert" id="gear-redline-alert">Max: 32 km/h</span>
+            </div>
+
+            <div class="rpm-top-panel">
+              <div class="rpm-header">
+                <span>Tachometer (RPM)</span>
+                <span class="mono text-accent" id="gear-rpm-val">1,400 RPM</span>
+              </div>
+              <div class="rpm-bar-track">
+                <div class="rpm-bar-fill" id="gear-rpm-bar"></div>
+              </div>
+              <div class="rpm-scale">
+                <span>0</span>
+                <span>2</span>
+                <span class="eco-zone">4–5.5k (Best)</span>
+                <span>8</span>
+                <span class="red-zone">10k Red</span>
+              </div>
+            </div>
+
+            <div class="gauge-wrap gear-gauge-clean">
+              <svg class="gauge-svg" viewBox="0 0 320 185" aria-label="Gear speedometer">
+                <circle cx="160" cy="168" r="100" fill="none" stroke="rgba(255, 255, 255, 0.05)" stroke-width="1" />
+                <path d="M 32 168 A 128 128 0 0 1 288 168" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="12" stroke-linecap="round" />
+                <path id="gear-speed-arc" d="M 32 168 A 128 128 0 0 1 288 168" fill="none" stroke="#38bdf8" stroke-width="12" stroke-linecap="round" stroke-dasharray="402.12" stroke-dashoffset="402.12" />
+                <g id="gear-gauge-ticks"></g>
+                <g id="gear-speed-needle" transform="rotate(-90 160 168)">
+                  <line x1="160" y1="180" x2="160" y2="52" stroke="#ff4d2d" stroke-width="2.5" stroke-linecap="round" />
+                  <circle cx="160" cy="168" r="8" fill="#13151c" stroke="#e2e8f0" stroke-width="2" />
+                  <circle cx="160" cy="168" r="3" fill="#ff4d2d" />
+                </g>
+              </svg>
+              <div class="gauge-readout">
+                <div class="gauge-value" id="gear-speed-val">0</div>
+                <div class="gauge-unit" id="gear-speed-unit">km/h · Gear 1 top: 32 km/h</div>
+              </div>
+            </div>
+
+            <div class="gear-status-row">
+              <div class="gear-badge-box" id="gear-current-num">1</div>
+              <div class="flex-1">
+                <div class="mini-stat-label">Best for bike and mileage</div>
+                <div class="mono text-green" id="gear-best-speed">10 – 15 km/h</div>
+              </div>
+            </div>
+
+            <div class="gear-controls-grid">
+              <button class="btn btn-accel" id="btn-gear-accel" type="button">Accelerate</button>
+              <button class="btn btn-danger" id="btn-gear-brake" type="button">Brake / slow</button>
+              <button class="btn" id="btn-gear-down" type="button">Shift down</button>
+              <button class="btn btn-primary" id="btn-gear-up" type="button">Shift up</button>
+            </div>
+
+            <div class="kbd-row">
+              <span><kbd>W</kbd> / <kbd>↑</kbd> Accelerate</span>
+              <span><kbd>S</kbd> / <kbd>↓</kbd> Brake</span>
+              <span><kbd>A</kbd> / <kbd>D</kbd> or <kbd>←</kbd> / <kbd>→</kbd> Shift</span>
+            </div>
+          </div>
+
+          <div class="gear-right-col">
+            <div class="card">
+              <div class="section-title">
+                <span>Gear top speed chart (1st – 5th)</span>
+                <span class="badge">Click a gear or shift</span>
+              </div>
+              <div class="chart-box" id="chart-gear-speeds"></div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">
+                <span>Petrol waste at current RPM</span>
+                <span class="badge badge-green" id="gear-eff-badge">Optimal</span>
+              </div>
+              <div class="grid-3 mb-12">
+                <div class="mini-stat">
+                  <div class="mini-stat-label">Est. mileage here</div>
+                  <div class="mini-stat-val text-accent" id="gear-est-kmpl">~60 km/L</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="mini-stat-label">Extra petrol wasted</div>
+                  <div class="mini-stat-val text-green" id="gear-waste-pct">0%</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="mini-stat-label">Money wasted / 10 km</div>
+                  <div class="mini-stat-val text-green" id="gear-waste-rupees">₹0.00</div>
+                </div>
+              </div>
+              <div class="card-sub mt-0" id="gear-waste-note">
+                At idle or 4,000–5,500 RPM, fuel efficiency is at its peak (~58–62 km/L). Redlining 1st gear wastes ~2.4x fuel per km.
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-title"><span>5-Speed gear guide: best speed vs top speed</span></div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Gear</th>
+                      <th>Best for bike &amp; mileage</th>
+                      <th>Max top speed</th>
+                      <th>Select</th>
+                    </tr>
+                  </thead>
+                  <tbody id="gear-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODALS -->
+  <div class="modal-backdrop" id="modal-petrol">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-petrol-title">Add petrol fill</h2>
+        <button class="btn btn-sm" id="btn-close-petrol-modal" aria-label="Close">✕</button>
+      </div>
+
+      <div class="nav-tabs mb-12" id="modal-mode-tabs">
+        <button class="nav-tab active flex-1" type="button" data-mode="fill">Petrol fill</button>
+        <button class="nav-tab flex-1" type="button" data-mode="km">Update km only</button>
+      </div>
+
+      <div class="error-banner" id="modal-petrol-error"></div>
+
+      <form id="form-petrol">
+        <input type="hidden" id="petrol-edit-id" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="petrol-date">Date</label>
+            <input type="date" id="petrol-date" />
+          </div>
+          <div class="field">
+            <label for="petrol-odo">Odometer (km)</label>
+            <input type="number" id="petrol-odo" min="0" step="1" placeholder="e.g. 620" />
+          </div>
+
+          <div class="field fill-only">
+            <label for="petrol-amount">Amount (₹)</label>
+            <input type="number" id="petrol-amount" min="1" step="0.01" placeholder="e.g. 500" />
+          </div>
+          <div class="field fill-only">
+            <label for="petrol-price">Price per litre (₹)</label>
+            <input type="number" id="petrol-price" min="1" step="0.01" />
+          </div>
+
+          <div class="field full fill-only">
+            <div class="mini-stat flex-between">
+              <span class="mini-stat-label mt-0">Calculated litres</span>
+              <span class="mini-stat-val text-accent" id="petrol-calc-litres">0.00 L</span>
+            </div>
+          </div>
+
+          <div class="field full fill-only">
+            <label class="checkbox-row">
+              <input type="checkbox" id="petrol-full-tank" />
+              <span><strong>Full tank</strong> (enables accurate full-to-full mileage)</span>
+            </label>
+          </div>
+
+          <div class="field full">
+            <label for="petrol-note">Note (optional)</label>
+            <input type="text" id="petrol-note" maxlength="160" placeholder="e.g. E20 fill" />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn" id="btn-cancel-petrol">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-save-petrol">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-service">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-service-title">Mark service done</h2>
+        <button class="btn btn-sm" id="btn-close-service-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="error-banner" id="modal-service-error"></div>
+      <form id="form-service">
+        <input type="hidden" id="service-edit-id" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="service-date">Completion date</label>
+            <input type="date" id="service-date" required />
+          </div>
+          <div class="field">
+            <label for="service-km">Odometer (km)</label>
+            <input type="number" id="service-km" min="0" step="1" required />
+          </div>
+          <div class="field">
+            <label for="service-cost">Cost (₹)</label>
+            <input type="number" id="service-cost" min="0" step="1" value="0" required />
+          </div>
+          <div class="field">
+            <label for="service-notes">Notes</label>
+            <input type="text" id="service-notes" maxlength="160" placeholder="Oil change, filter, etc." />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" id="btn-cancel-service">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save service</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-repair">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-repair-title">Log repair / damage</h2>
+        <button class="btn btn-sm" id="btn-close-repair-modal" aria-label="Close">✕</button>
+      </div>
+      <form id="form-repair">
+        <input type="hidden" id="repair-edit-id" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="repair-date">Date</label>
+            <input type="date" id="repair-date" required />
+          </div>
+          <div class="field">
+            <label for="repair-km">Odometer (km, optional)</label>
+            <input type="number" id="repair-km" min="0" step="1" placeholder="e.g. 600" />
+          </div>
+          <div class="field full">
+            <label for="repair-desc">Description / what happened</label>
+            <input type="text" id="repair-desc" maxlength="160" required placeholder="e.g. Mirror replacement, scratch repair" />
+          </div>
+          <div class="field">
+            <label for="repair-cost">Cost (₹)</label>
+            <input type="number" id="repair-cost" min="0" step="1" required placeholder="e.g. 850" />
+          </div>
+          <div class="field">
+            <label for="repair-notes">Notes (optional)</label>
+            <input type="text" id="repair-notes" maxlength="160" placeholder="Parts replaced, workshop, etc." />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" id="btn-cancel-repair">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save repair</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="js/app.js?v=6"></script>
+</body>
+</html>
